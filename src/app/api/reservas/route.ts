@@ -1,3 +1,4 @@
+import { STORE_CLOSED, STORE_CLOSED_MESSAGE } from "@/lib/club";
 import { dbConfigured } from "@/lib/db";
 import { validateOrder } from "@/lib/order";
 import { createOrder } from "@/lib/orders";
@@ -17,6 +18,9 @@ export async function POST(request: Request) {
 
   // Campo-armadilha preenchido = robô. Responde como se tivesse corrido bem, sem guardar.
   if (typeof body.website === "string" && body.website) return Response.json({ number: "CAM-0000" });
+
+  // Loja fechada: nenhuma encomenda é aceite, esteja o formulário completo ou não
+  if (STORE_CLOSED) return Response.json({ closed: STORE_CLOSED_MESSAGE }, { status: 503 });
 
   const result = validateOrder(body);
   if (!result.ok) return Response.json({ errors: result.errors }, { status: 422 });

@@ -81,7 +81,7 @@ export function Checkout() {
         router.push(`/reserva/confirmada?n=${encodeURIComponent(json.number)}`);
         return;
       }
-      const errs: Errors = json.errors ?? { form: json.error ?? "Não foi possível enviar a reserva. Tenta novamente." };
+      const errs: Errors = json.closed ? { closed: json.closed } : (json.errors ?? { form: json.error ?? "Não foi possível enviar a reserva. Tenta novamente." });
       setErrors(errs);
       const first = Object.keys(errs)[0];
       document.getElementById(first)?.focus();
@@ -242,6 +242,13 @@ export function Checkout() {
             </label>
             {errors.consent && <p className="mt-1 text-sm text-danger">{errors.consent}</p>}
           </div>
+
+          {errors.closed && (
+            <div id="closed" tabIndex={-1} role="alert" className="rounded-2xl bg-navy p-5 text-white outline-none">
+              <p className="font-display text-2xl font-bold text-yellow uppercase">Loja fechada</p>
+              <p className="mt-2 text-sm leading-relaxed text-white/90">{errors.closed}</p>
+            </div>
+          )}
 
           {(errors.items || errors.form) && (
             <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm font-medium text-danger">

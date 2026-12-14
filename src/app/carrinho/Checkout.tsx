@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { AGE_GROUPS, formatPrice, getProductById, imagesFor, ONE_SIZE } from "@/lib/catalog";
 import { useCart } from "@/lib/cart";
+import { SHOW_PRICES } from "@/lib/club";
 import { describeCustom, lineUnitPrice, MAX_QUANTITY } from "@/lib/order";
 
 type Errors = Record<string, string>;
@@ -127,7 +128,7 @@ export function Checkout() {
                         +
                       </button>
                     </div>
-                    <span className="font-semibold text-navy tabular-nums">{formatPrice(unit * l.quantity)}</span>
+                    {SHOW_PRICES && <span className="font-semibold text-navy tabular-nums">{formatPrice(unit * l.quantity)}</span>}
                   </div>
                   <button type="button" onClick={() => remove(l.key)} className="mt-2 text-xs font-semibold text-muted underline hover:text-danger">
                     Remover
@@ -137,10 +138,12 @@ export function Checkout() {
             );
           })}
         </ul>
-        <div className="mt-4 flex items-center justify-between rounded-2xl bg-navy p-5 text-white">
-          <span className="font-semibold">Total</span>
-          <span className="font-display text-3xl font-bold text-yellow tabular-nums">{formatPrice(totalCents)}</span>
-        </div>
+        {SHOW_PRICES && (
+          <div className="mt-4 flex items-center justify-between rounded-2xl bg-navy p-5 text-white">
+            <span className="font-semibold">Total</span>
+            <span className="font-display text-3xl font-bold text-yellow tabular-nums">{formatPrice(totalCents)}</span>
+          </div>
+        )}
         <Link href="/loja" className="mt-4 inline-block text-sm font-semibold text-blue hover:underline">
           ← Continuar a escolher
         </Link>

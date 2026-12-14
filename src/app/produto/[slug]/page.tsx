@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { activeProducts, formatPrice, getCategory, getProduct, showcaseImage } from "@/lib/catalog";
+import { SHOW_PRICES } from "@/lib/club";
 import { ProductCard } from "@/components/ProductCard";
 import { Gallery, ProductColor, ProductPurchase } from "./ProductPurchase";
 
@@ -34,9 +35,11 @@ export default async function ProdutoPage({ params }: PageProps<"/produto/[slug]
           <div>
             <p className="kicker text-blue">{cat?.name}</p>
             <h1 className="display mt-2 text-4xl text-navy md:text-5xl">{p.name}</h1>
-            <p className="mt-4">
-              <span className="text-3xl font-bold text-navy">{formatPrice(p.priceCents)}</span>
-            </p>
+            {SHOW_PRICES && (
+              <p className="mt-4">
+                <span className="text-3xl font-bold text-navy">{formatPrice(p.priceCents)}</span>
+              </p>
+            )}
             {p.includes && (
               <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-yellow px-3 py-1 text-sm font-semibold text-navy">
                 <span aria-hidden>✓</span> Inclui: {p.includes}

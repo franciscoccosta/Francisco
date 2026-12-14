@@ -85,7 +85,7 @@ export const PRODUCTS: Product[] = [
     name: "Equipamento oficial — Principal (amarelo)",
     category: "equipamentos",
     description:
-      "O equipamento de jogo da equipa sénior do Camões Andebol: camisola amarela com mangas azul-escuras e calções. Os calções estão incluídos no preço. Personalizável com nome e número nas costas da camisola.",
+      "O equipamento de jogo da equipa sénior do Camões Andebol: camisola amarela com mangas azul-escuras e calções. Os calções estão incluídos. Personalizável com nome e número nas costas da camisola.",
     priceCents: 3500,
     sizes: ALL_SIZES,
     colors: [],
@@ -106,7 +106,7 @@ export const PRODUCTS: Product[] = [
     name: "Equipamento oficial — Alternativo (branco)",
     category: "equipamentos",
     description:
-      "O equipamento alternativo da equipa sénior: camisola branca com detalhes azul-escuros e calções. Os calções estão incluídos no preço. Personalizável com nome e número nas costas da camisola.",
+      "O equipamento alternativo da equipa sénior: camisola branca com detalhes azul-escuros e calções. Os calções estão incluídos. Personalizável com nome e número nas costas da camisola.",
     priceCents: 3500,
     sizes: ALL_SIZES,
     colors: [],
@@ -127,7 +127,7 @@ export const PRODUCTS: Product[] = [
     name: "Equipamento de treino",
     category: "acessorios",
     description:
-      "T-shirt e calções de treino com o símbolo do Camões Andebol. Os calções estão incluídos no preço. Podes personalizar com o número ou as iniciais à frente na t-shirt e nos calções.",
+      "T-shirt e calções de treino com o símbolo do Camões Andebol. Os calções estão incluídos. Podes personalizar com o número ou as iniciais à frente na t-shirt e nos calções.",
     priceCents: 2200,
     sizes: ALL_SIZES,
     colors: ["Amarelo", "Azul-escuro"],
@@ -234,7 +234,7 @@ export const PRODUCTS: Product[] = [
     name: "Kit saída — Polo + calções",
     category: "kit-saida",
     description:
-      "O kit de saída do Camões Andebol: polo e calções da mesma cor, com o símbolo do clube. Os calções estão incluídos no preço. O polo pode ser personalizado com o número ou as iniciais à frente.",
+      "O kit de saída do Camões Andebol: polo e calções da mesma cor, com o símbolo do clube. Os calções estão incluídos. O polo pode ser personalizado com o número ou as iniciais à frente.",
     priceCents: 2800,
     sizes: ALL_SIZES,
     colors: ["Azul-escuro", "Branco", "Amarelo"],
@@ -277,7 +277,7 @@ export const PRODUCTS: Product[] = [
     name: "Kit fato de treino saída",
     category: "kit-saida",
     description:
-      "Fato de treino de saída em algodão: casaco com capuz e fecho, e calças, com o símbolo do Camões Andebol. As calças estão incluídas no preço. Pode ser personalizado com o número ou as iniciais à frente no casaco e nas calças.",
+      "Fato de treino de saída em algodão: casaco com capuz e fecho, e calças, com o símbolo do Camões Andebol. As calças estão incluídas. Pode ser personalizado com o número ou as iniciais à frente no casaco e nas calças.",
     priceCents: 4200,
     sizes: ALL_SIZES,
     colors: ["Azul-escuro"],

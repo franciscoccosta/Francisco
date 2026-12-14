@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { activeProducts, CATEGORIES, formatPrice } from "@/lib/catalog";
-import { CLUB } from "@/lib/club";
+import { CLUB, SHOW_PRICES } from "@/lib/club";
 import { HeroGallery } from "@/components/HeroGallery";
 import { ProductCard } from "@/components/ProductCard";
 
@@ -67,9 +67,11 @@ export default function Home() {
                   <p className="kicker text-yellow">{i === 0 ? "Principal" : "Alternativo"}</p>
                   <h3 className="display mt-1 text-4xl md:text-5xl">{i === 0 ? "Amarelo" : "Branco"}</h3>
                   <div className="mt-4 flex flex-wrap items-center gap-3">
-                    <span className="rounded-full bg-white/15 px-3 py-1 text-sm font-semibold backdrop-blur">
-                      {formatPrice(k.priceCents)}
-                    </span>
+                    {SHOW_PRICES && (
+                      <span className="rounded-full bg-white/15 px-3 py-1 text-sm font-semibold backdrop-blur">
+                        {formatPrice(k.priceCents)}
+                      </span>
+                    )}
                     {k.includes && <span className="rounded-full bg-yellow px-3 py-1 text-sm font-semibold text-navy">{k.includes}</span>}
                     <span className="rounded-full bg-white/15 px-3 py-1 text-sm backdrop-blur">Criança e adulto</span>
                     <span className="rounded-full bg-white/15 px-3 py-1 text-sm backdrop-blur">Nome + número</span>

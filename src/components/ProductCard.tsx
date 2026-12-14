@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { formatPrice, getCategory, showcaseImage, type Product } from "@/lib/catalog";
+import { SHOW_PRICES } from "@/lib/club";
 
 export function ProductCard({ p, priority = false }: { p: Product; priority?: boolean }) {
   const img = showcaseImage(p);
@@ -25,9 +26,7 @@ export function ProductCard({ p, priority = false }: { p: Product; priority?: bo
         {p.includes && <p className="mt-1 text-sm font-semibold text-blue">Inclui {p.includes.toLowerCase()}</p>}
         {p.colors.length > 1 && <p className="mt-1 text-sm text-muted">{p.colors.length} cores: {p.colors.join(", ").toLowerCase()}</p>}
         <div className="mt-auto flex items-end justify-between pt-3">
-          <p>
-            <span className="text-lg font-bold text-navy">{formatPrice(p.priceCents)}</span>
-          </p>
+          <p>{SHOW_PRICES && <span className="text-lg font-bold text-navy">{formatPrice(p.priceCents)}</span>}</p>
           <span className="text-sm font-semibold text-blue group-hover:underline">Reservar →</span>
         </div>
       </div>

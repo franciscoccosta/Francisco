@@ -14,6 +14,18 @@ export const CLUB = {
 };
 
 /**
+ * Site indisponível: quem entra no site público vê só um aviso (src/proxy.ts). A área
+ * reservada (/login e /admin) continua a funcionar. Para voltar a abrir: SITE_UNAVAILABLE = false.
+ */
+export const SITE_UNAVAILABLE = true;
+
+/**
+ * Preços visíveis no site público. Com false, nenhum preço aparece na loja nem no carrinho
+ * (o back office continua a mostrar todos os valores). Para voltar a mostrar: SHOW_PRICES = true.
+ */
+export const SHOW_PRICES = false;
+
+/**
  * Loja fechada: o carrinho continua a funcionar, mas ninguém consegue confirmar encomendas
  * (o servidor recusa-as e mostra esta mensagem). Para voltar a abrir: STORE_CLOSED = false.
  */

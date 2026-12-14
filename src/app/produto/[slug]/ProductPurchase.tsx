@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { ADULT_SIZES, formatPrice, imagesFor, ONE_SIZE, showcaseColor, type PersonalizationOption, type Product } from "@/lib/catalog";
+import { SHOW_PRICES } from "@/lib/club";
 import { useCart } from "@/lib/cart";
 import { describeCustom, INITIALS, lineUnitPrice, MAX_QUANTITY, type CustomChoice } from "@/lib/order";
 
@@ -209,7 +210,7 @@ export function ProductPurchase({ p }: { p: Product }) {
             <label className="flex cursor-pointer items-center justify-between gap-4">
               <span>
                 <span className="block font-semibold text-navy">{o.label}</span>
-                <span className="text-sm text-muted">+ {formatPrice(o.priceCents)}</span>
+                {SHOW_PRICES && <span className="text-sm text-muted">+ {formatPrice(o.priceCents)}</span>}
               </span>
               <input type="checkbox" className="h-6 w-6 shrink-0 accent-[#13294F]" checked={d.on} onChange={(e) => setDraft(o.id, { on: e.target.checked })} />
             </label>
@@ -271,8 +272,8 @@ export function ProductPurchase({ p }: { p: Product }) {
                 )}
                 <p className="mt-2 text-xs text-muted">
                   {wantsInitials(o, d)
-                    ? `Até ${o.initialsMaxLength} letras. Mesmo preço que o número.`
-                    : `${o.nameMaxLength ? `Máximo ${o.nameMaxLength} caracteres. ` : ""}Números de ${o.numberMin} a ${o.numberMax}.${o.initialsMaxLength ? " Ou escolhe as iniciais, pelo mesmo preço." : ""}`}
+                    ? `Até ${o.initialsMaxLength} letras.`
+                    : `${o.nameMaxLength ? `Máximo ${o.nameMaxLength} caracteres. ` : ""}Números de ${o.numberMin} a ${o.numberMax}.${o.initialsMaxLength ? " Ou escolhe as iniciais." : ""}`}
                 </p>
               </>
             )}
@@ -303,7 +304,7 @@ export function ProductPurchase({ p }: { p: Product }) {
 
       <div className="sticky bottom-0 -mx-4 border-t border-line bg-white/95 px-4 py-3 backdrop-blur md:static md:mx-0 md:border-0 md:bg-transparent md:p-0">
         <button type="button" onClick={submit} className="btn btn-yellow min-h-14 w-full text-base">
-          Adicionar à reserva · {formatPrice(unit * qty)}
+          Adicionar à reserva{SHOW_PRICES && ` · ${formatPrice(unit * qty)}`}
         </button>
       </div>
     </div>
